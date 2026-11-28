@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "surface-container-high": "#efe7dc", "error-container": "#ffdad6", "tertiary": "#000000", "secondary-fixed": "#ffdea5", "outline": "#7e7570", "on-surface": "#1e1b15", "on-background": "#1e1b15", "on-secondary-fixed": "#261900", "surface-container-lowest": "#ffffff", "on-tertiary-fixed-variant": "#5c4300", "tertiary-container": "#261a00", "on-tertiary": "#ffffff", "inverse-surface": "#343029", "on-secondary-container": "#785a1a", "error": "#ba1a1a", "tertiary-fixed-dim": "#e7c276", "on-tertiary-container": "#9f7f3b", "surface-container-highest": "#e9e1d7", "inverse-on-surface": "#f8f0e5", "primary-fixed-dim": "#ccc5c2", "on-surface-variant": "#4d4540", "outline-variant": "#d0c4be", "surface-container": "#f5ede2", "secondary-container": "#fed488", "on-error-container": "#93000a", "primary": "#000000", "secondary": "#775a19", "on-tertiary-fixed": "#261a00", "surface-bright": "#fff8f1", "on-secondary": "#ffffff", "surface-container-low": "#fbf2e7", "on-primary-fixed-variant": "#4a4643", "surface-dim": "#e1d9ce", "on-primary-fixed": "#1e1b19", "on-error": "#ffffff", "surface": "#fff8f1", "on-primary": "#ffffff", "secondary-fixed-dim": "#e9c176", "surface-tint": "#625d5b", "primary-container": "#1e1b19", "inverse-primary": "#ccc5c2", "on-secondary-fixed-variant": "#5d4201", "tertiary-fixed": "#ffdfa0", "on-primary-container": "#888380", "background": "#fff8f1", "primary-fixed": "#e9e1dd", "surface-variant": "#e9e1d7" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xs": "0.25rem", "margin": "1.25rem", "space-sm": "0.5rem", "space-lg": "1.5rem", "space-md": "1rem", "space-2xl": "4rem", "space-xl": "2.5rem", "margin-tablet": "2.5rem", "margin-desktop": "5rem", "gutter": "1.5rem", "gutter-desktop": "2.5rem" }, "fontFamily": { "title-md": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Playfair Display"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-md": ["Playfair Display"], "display-hero-mobile": ["Playfair Display"], "display-hero": ["Playfair Display"], "headline-sm": ["Playfair Display"], "headline-lg": ["Playfair Display"], "label-md": ["Plus Jakarta Sans"] }, "fontSize": { "title-md": ["18px", { "lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "400" }], "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "600" }], "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }], "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "display-hero": ["56px", { "lineHeight": "68px", "letterSpacing": "-0.02em", "fontWeight": "400" }], "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }], "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }] } } } };</script><style>body { min-height: max(884px, 100dvh); }</style><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_16px_rgba(40,30,20,0.06)] pt-safe"><div class="h-20 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><img alt="The Haveli Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WTw1YyMyumQDqZzLR0oQtxTn0OrTmXce79AnzDyLmSdCj5ztVI1o-U14heZ1oAjKKVA77cTBItMikbRr12k_63zy-unxQl5_ul6oab1Tsp2tsF9amkuK15JH2i7kQ1oE93LwcblMsyjVd0DdPgWsnfwIEji2c8E9jFApmTYb_bLFl3Zx6g-C6a5q_hb5xn2nTO3fyav6MBCEkd7HnhUcuFowoZE7319pdpxQnCW0h0qnR2FP4kjg6x0g"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm leading-none text-on-surface tracking-tight">The Haveli</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">Grand Heritage • Udaipur</span></div></div><div class="flex items-center gap-space-xs"><a class="h-11 px-space-md rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md tracking-widest uppercase font-semibold shadow-[0_2px_8px_rgba(28,25,23,0.12)]" data-path="book-now" href="#"><span class="material-symbols-outlined text-[16px] mr-1 text-secondary-fixed">calendar_today</span>Book Now</a></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-20 bg-surface"><div class="flex flex-col w-full pb-12">
+<!-- Page Header -->
+<section class="px-margin pt-space-md pb-space-lg flex flex-col gap-space-xs text-left">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container w-fit shadow-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">stars</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Royalty & Leisure</span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal tracking-tight mt-1">
+      Curated Experiences & Amenities
+    </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+      Immerse yourself in authentic royal heritage, wellness, and unforgettable moments in the City of Lakes.
+    </p>
+</section>
+<!-- Interactive Category Filter Chips -->
+<section class="px-margin pb-space-lg">
+<div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1" id="filter-chips">
+<button class="filter-chip active-chip px-4 py-2 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all whitespace-nowrap bg-primary text-on-primary shadow-sm" data-cat="all" onclick="filterCategory('all')">
+        All
+      </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all whitespace-nowrap bg-surface-container text-on-surface-variant hover:bg-surface-container-high shadow-sm" data-cat="wellness" onclick="filterCategory('wellness')">
+        Wellness & Spa
+      </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all whitespace-nowrap bg-surface-container text-on-surface-variant hover:bg-surface-container-high shadow-sm" data-cat="lake" onclick="filterCategory('lake')">
+        Lake Activities
+      </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all whitespace-nowrap bg-surface-container text-on-surface-variant hover:bg-surface-container-high shadow-sm" data-cat="weddings" onclick="filterCategory('weddings')">
+        Weddings & Events
+      </button>
+<button class="filter-chip px-4 py-2 rounded-full font-label-md text-label-md uppercase tracking-wider transition-all whitespace-nowrap bg-surface-container text-on-surface-variant hover:bg-surface-container-high shadow-sm" data-cat="amenities" onclick="filterCategory('amenities')">
+        Amenities
+      </button>
+</div>
+</section>
+<!-- Signature Experiences Section -->
+<section class="px-margin flex flex-col gap-space-md mb-space-2xl" id="signature-section">
+<div class="flex items-baseline justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Exclusives</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Signature Encounters</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3 Handcrafted</span>
+</div>
+<!-- Experience 1: Sunset Boat -->
+<article class="experience-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col transition-all duration-300" data-item-cat="lake">
+<div class="relative w-full h-56">
+<img class="w-full h-full object-cover" data-alt="Golden hour photograph of a traditional hand-carved royal wooden boat gliding gently across Lake Pichola in Udaipur. Silhouettes of City Palace and Jag Mandir in the soft amber background, velvet cushions on the boat deck, two champagne flutes glowing in warm desert sunlight, cinematic ethereal lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZFA25zH0Ek6PC90lZ48SEfRa2QmLf66yol9B0ztHzZoTg1LnkmOHNGRqYFVlNsVzidpQ-xfZ51xnFL20JeFVOzm5Nt9q-HLBHV7oqvpGKP-TEXwURyJ6LBNZZxq1uYxBNZ7Da0SG3T1GK7yHVhFzQgAlAEwDFN7M0eA5JqZ8RymRT7iUBLjD8izZelh_z36z8EMkYtt_AwjTX9LtWBg_5C6Kg60Q8tO_pZ7ZAq5jOFUMBrWIZk14G"/>
+<div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-secondary shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Lake Activity</span>
+</div>
+<div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Daily at 5:00 PM • 90 Mins</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Private Lake Pichola Sunset Cruise</h3>
+<span class="text-secondary font-semibold font-label-md text-label-md">₹8,500</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Glide upon the tranquil waters of Pichola aboard our restored royal wooden barge. Savor chilled vintage champagne and artisanal Mewari hors d'oeuvres while a live bansuri (flute) maestro plays ragas beneath the pink-amber sunset.
+        </p>
+<div class="pt-space-xs flex items-center justify-between mt-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="flex items-center text-label-sm gap-0.5"><span class="material-symbols-outlined text-[16px]">wine_bar</span> Champagne</span>
+<span class="flex items-center text-label-sm gap-0.5"><span class="material-symbols-outlined text-[16px]">music_note</span> Live Flute</span>
+</div>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md tracking-wider uppercase hover:bg-surface-tint transition-colors flex items-center gap-1 shadow-sm" onclick="openBookingDrawer('Sunset Cruise')">
+            Reserve <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Experience 2: Jiva Spa & Stepwell -->
+<article class="experience-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col transition-all duration-300" data-item-cat="wellness">
+<div class="relative w-full h-56">
+<img class="w-full h-full object-cover" data-alt="Serene luxury Indian palace spa sanctuary in Udaipur featuring a heated sandstone stepwell baori infinity pool reflecting Lake Pichola. Marigold flower petals floating on emerald water, stone archways with filigree carvings, warm candlelight lanterns, therapeutic bronze singing bowl resting on polished teak." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEXzCQHA0doyxaDZlAVPGyULWrmuVsQE0GKj_MmgvL0PquRqLfxaexjRnwwNCJS4CTfbmWDVI1-Bzk9OXSwqDfU5ZUX5yq-WB5UZ0FgAb5tUwI5aDHG_5DmRnyUTjFODp6rLs1_qxeHrhwcA7MRae_NtvysEqcBOFVQM7eK_9U9ZsvpvpzghQ7ja3HLDmewr8qENkq8jdPrqdOXsMTyiXp8TzwaLmA2XC4j9m1uNeC2ieP1NQ3atRK"/>
+<div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-secondary shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Wellness & Spa</span>
+</div>
+<div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">spa</span>
+<span>Holistic Rituals • 120 Mins</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Jiva Ayurvedic Spa & Thermal Stepwell</h3>
+<span class="text-secondary font-semibold font-label-md text-label-md">₹6,200</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Surrender to millennial-old healing Vedic therapies, warm herb-infused Abhyanga massages, and sound baths. Conclude your rejuvenation by floating inside our subterranean heated stepwell pool overlooking the lake horizon.
+        </p>
+<div class="pt-space-xs flex items-center justify-between mt-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="flex items-center text-label-sm gap-0.5"><span class="material-symbols-outlined text-[16px]">pool</span> Stepwell Pool</span>
+<span class="flex items-center text-label-sm gap-0.5"><span class="material-symbols-outlined text-[16px]">self_improvement</span> Abhyanga</span>
+</div>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md tracking-wider uppercase hover:bg-surface-tint transition-colors flex items-center gap-1 shadow-sm" onclick="openBookingDrawer('Ayurvedic Spa')">
+            Reserve <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Experience 3: Haveli Walk -->
+<article class="experience-card bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col transition-all duration-300" data-item-cat="wellness">
+<div class="relative w-full h-56">
+<img class="w-full h-full object-cover" data-alt="Interior courtyard and mirror-encrusted Sheesh Mahal hall in an 18th century Udaipur palace haveli. Intricate gold leaf murals, ornamental jharokha marble balconies overlooking sunlit courtyards with pomegranates, soft morning light filtering through colored Belgian glass windows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGz4cgUZv1KgnJstHWPxgR2Xhnp-VZD_JzTaYZrmJR-vb2gdV3irgw0s8ZHK5ovyIEr70X8BiJYO-CXa38JbTTg-SHEAQL-jE0mUvRMJDT-3TiAVTDsFdSmrrSdMXUpkZ7NZuU8yVVGwyt9blsttoNGmqkZaALEg-llQJ94HoyWAfFEzlqvc0iY0-2VSMz7q-kFuiTCbTKJz_Pkz2Iaqy7L00q8I0RJ8aJzTlZ-zQ80yq7fF-MG-T_"/>
+<div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-secondary shadow-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Heritage Walk</span>
+</div>
+<div class="absolute bottom-3 left-3 px-2.5 py-1 rounded bg-inverse-surface/85 backdrop-blur-sm text-inverse-on-surface text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">explore</span>
+<span>Morning Walk • 60 Mins</span>
+</div>
+</div>
+<div class="p-space-md flex flex-col gap-space-xs bg-surface-container-lowest">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Heritage Architectural Haveli Walk</h3>
+<span class="text-secondary font-semibold font-label-md text-label-md">Complimentary</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Uncover the palace secrets led by our resident royal historian. Discover untouched 18th-century frescos, secluded Zenana courtyards, subterranean armories, and the dazzling mirror mosaics of the private Sheesh Mahal gallery.
+        </p>
+<div class="pt-space-xs flex items-center justify-between mt-2">
+<div class="flex items-center gap-3 text-secondary">
+<span class="flex items-center text-label-sm gap-0.5"><span class="material-symbols-outlined text-[16px]">menu_book</span> Historian Guide</span>
+<span class="flex items-center text-label-sm gap-0.5"><span class="material-symbols-outlined text-[16px]">museum</span> Frescos</span>
+</div>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md text-label-md tracking-wider uppercase hover:bg-surface-tint transition-colors flex items-center gap-1 shadow-sm" onclick="openBookingDrawer('Haveli Walk')">
+            Reserve <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</section>
+<!-- Celebrations & Royal Weddings Feature (Card Mosaic) -->
+<section class="experience-card px-margin mb-space-2xl flex flex-col gap-space-sm" data-item-cat="weddings">
+<div class="bg-surface-container-high rounded-xl p-space-md shadow-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]">celebration</span> Royal Occasions
+        </div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Capacity: Up to 450 Guests</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">The Darbar Banquet & Manek Lawns</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Host majestic royal weddings, moonlit sangeets, and milestone anniversaries beneath fragrant frangipani trees and majestic marble arches overlooking illuminated lake waters.
+      </p>
+<div class="relative w-full h-48 rounded-lg overflow-hidden shadow-sm my-1">
+<img class="w-full h-full object-cover" data-alt="Grand royal Indian destination wedding on waterfront palace lawns in Udaipur at dusk. Glowing floral mandap with marigolds and tuberose, hundreds of brass floating lanterns on Lake Pichola, royal attendants in Mewari turbans, fairytale palace backdrop illuminated with soft warm amber lamps." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPVJz5pl4l0cC6MNrq7yAxIleDkz2TIrPUCoF_tRYgSXSG9FyD354m9hGwhELQ2JHLT98h0LkolB5hO4GVwl1lVzS3YeWmslfeuKxLXuW-I4MLXIM9kA2EGqIW8kCcVkmfIJL9u3KhF2HV39jLAL0mRRix2MLJ-TFFdyhs0cFk_vqZmY6nlhaELJQztA_Oi29yK08sK4hnTUot_VaqywDFE0iU_MQ0lK0zdSojmyw8HSKuNxb2dEX2"/>
+</div>
+<!-- Highlights Grid -->
+<div class="grid grid-cols-2 gap-2 mt-1">
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-0.5 shadow-sm">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">campaign</span>
+<span class="font-label-sm text-label-sm font-semibold">Royal Welcome</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Live shehnai, nagada drummers & shower of rose petals.</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-0.5 shadow-sm">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">palette</span>
+<span class="font-label-sm text-label-sm font-semibold">Bespoke Decor</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Custom heritage themes, brass filigree & royal canopies.</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-0.5 shadow-sm">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">restaurant_menu</span>
+<span class="font-label-sm text-label-sm font-semibold">Royal Feast</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">Authentic Mewari Thals & international fine dining banquets.</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest flex flex-col gap-0.5 shadow-sm">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+<span class="font-label-sm text-label-sm font-semibold">Dedicated Concierge</span>
+</div>
+<span class="text-label-sm text-on-surface-variant">End-to-end wedding planners & hospitality managers.</span>
+</div>
+</div>
+<div class="pt-2 flex gap-2">
+<a class="flex-1 h-12 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md tracking-widest uppercase font-semibold shadow-sm" href="#enquiry-form">
+          Plan an Event
+        </a>
+<button class="h-12 px-4 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface transition-colors flex items-center justify-center font-label-md text-label-md tracking-wider uppercase shadow-sm" onclick="downloadBrochure()">
+<span class="material-symbols-outlined text-[18px] mr-1 text-secondary">download</span> PDF
+        </button>
+</div>
+</div>
+</section>
+<!-- Hotel Amenities Grid -->
+<section class="experience-card px-margin mb-space-2xl flex flex-col gap-space-md" data-item-cat="amenities">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Comfort & Convenience</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Distinguished Hotel Amenities</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Crafted hospitality tailored to modern luxury standards.</p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<!-- High Speed Wifi -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex flex-col gap-2 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">wifi</span>
+</div>
+<div>
+<h4 class="font-title-md text-[14px] leading-tight text-on-surface">High-Speed Wi-Fi</h4>
+<p class="font-body-md text-[12px] leading-relaxed text-on-surface-variant mt-1">High-bandwidth 1 Gbps fiber throughout courtyard, suites & pool.</p>
+</div>
+</div>
+<!-- 24/7 Front Desk -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex flex-col gap-2 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">concierge</span>
+</div>
+<div>
+<h4 class="font-title-md text-[14px] leading-tight text-on-surface">24/7 Front Desk</h4>
+<p class="font-body-md text-[12px] leading-relaxed text-on-surface-variant mt-1">Around-the-clock royal butler assistance and seamless check-ins.</p>
+</div>
+</div>
+<!-- Valet Parking & EV Charging -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex flex-col gap-2 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">ev_station</span>
+</div>
+<div>
+<h4 class="font-title-md text-[14px] leading-tight text-on-surface">Valet & EV Charging</h4>
+<p class="font-body-md text-[12px] leading-relaxed text-on-surface-variant mt-1">Secure shaded parking with rapid Level-2 EV charging ports.</p>
+</div>
+</div>
+<!-- Fitness Center -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex flex-col gap-2 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">fitness_center</span>
+</div>
+<div>
+<h4 class="font-title-md text-[14px] leading-tight text-on-surface">Fitness Sanctuary</h4>
+<p class="font-body-md text-[12px] leading-relaxed text-on-surface-variant mt-1">Technogym cardio, free weights, and lakefront sunrise yoga deck.</p>
+</div>
+</div>
+<!-- Vintage Car Transfers -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex flex-col gap-2 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div>
+<h4 class="font-title-md text-[14px] leading-tight text-on-surface">Vintage Car Fleet</h4>
+<p class="font-body-md text-[12px] leading-relaxed text-on-surface-variant mt-1">1938 Rolls-Royce & classic Jaguar transfers from airport or station.</p>
+</div>
+</div>
+<!-- Currency Exchange -->
+<div class="p-space-sm rounded-xl bg-surface-container-lowest flex flex-col gap-2 shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">currency_exchange</span>
+</div>
+<div>
+<h4 class="font-title-md text-[14px] leading-tight text-on-surface">Currency Exchange</h4>
+<p class="font-body-md text-[12px] leading-relaxed text-on-surface-variant mt-1">Authorised multi-currency cash counter and concierge vault.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Interactive Concierge Direct Callout -->
+<section class="px-margin mb-space-2xl">
+<div class="bg-primary text-on-primary rounded-xl p-space-md shadow-md flex flex-col gap-3 relative overflow-hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[24px]">perm_phone_msg</span>
+<h3 class="font-title-md text-title-md text-on-primary">Direct Concierge Desk</h3>
+</div>
+<p class="font-body-md text-body-md text-primary-fixed">
+        Need bespoke arrangements, private helicopter transfer to Kumbhalgarh, or a custom lakeside dining setup tonight?
+      </p>
+<div class="flex flex-col sm:flex-row gap-2 pt-1">
+<a class="h-11 px-4 rounded bg-secondary-fixed text-on-secondary-fixed hover:bg-secondary-fixed-dim transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold flex items-center justify-center gap-1 shadow-sm" href="tel:+912942428800">
+<span class="material-symbols-outlined text-[16px]">call</span> +91 294 242 8800
+        </a>
+<a class="h-11 px-4 rounded bg-surface-container-highest/20 text-on-primary hover:bg-surface-container-highest/30 transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold flex items-center justify-center gap-1" href="https://wa.me/912942428800" target="_blank">
+<span class="material-symbols-outlined text-[16px]">chat</span> WhatsApp Concierge
+        </a>
+</div>
+</div>
+</section>
+<!-- Experience & Event Concierge Enquiry Form -->
+<section class="px-margin flex flex-col gap-space-sm mb-space-lg" id="enquiry-form">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Get In Touch</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Curate Your Experience</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Send your request directly to our Heritage Guest Experience team.</p>
+</div>
+<form class="bg-surface-container-lowest rounded-xl p-space-md shadow-md flex flex-col gap-space-sm" id="haveli-enquiry" onsubmit="handleEnquiry(event)">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface" for="guest-name">Guest Name</label>
+<input class="h-12 px-3 rounded-lg bg-surface-container text-on-surface focus:outline-none focus:bg-surface-container-high transition-colors font-body-md" id="guest-name" placeholder="e.g. Maharani Devika Sharma" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface" for="guest-contact">Email / WhatsApp Number</label>
+<input class="h-12 px-3 rounded-lg bg-surface-container text-on-surface focus:outline-none focus:bg-surface-container-high transition-colors font-body-md" id="guest-contact" placeholder="name@example.com or +91..." required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface" for="interest-type">Interest</label>
+<select class="h-12 px-2 rounded-lg bg-surface-container text-on-surface focus:outline-none focus:bg-surface-container-high transition-colors font-body-md" id="interest-type">
+<option value="Sunset Boat Cruise">Sunset Cruise</option>
+<option value="Jiva Spa & Wellness">Spa & Stepwell</option>
+<option value="Haveli Heritage Walk">Heritage Walk</option>
+<option value="Royal Wedding / Banquet">Royal Wedding</option>
+<option value="Private Dining">Private Dining</option>
+<option value="Other Custom Service">Other Request</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface" for="preferred-date">Preferred Date</label>
+<input class="h-12 px-2 rounded-lg bg-surface-container text-on-surface focus:outline-none focus:bg-surface-container-high transition-colors font-body-md" id="preferred-date" required="" type="date"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-label-md uppercase tracking-wider text-on-surface" for="special-notes">Bespoke Requests & Guest Count</label>
+<textarea class="p-3 rounded-lg bg-surface-container text-on-surface focus:outline-none focus:bg-surface-container-high transition-colors font-body-md" id="special-notes" placeholder="Tell us dietary preferences, celebration types, or guest counts..." rows="3"></textarea>
+</div>
+<button class="h-12 mt-1 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md tracking-widest uppercase font-semibold shadow-sm gap-2" id="submit-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]">send</span> Submit Concierge Request
+      </button>
+<div class="hidden p-3 rounded-lg bg-secondary-container text-on-secondary-container text-center font-body-md" id="form-feedback">
+        Khamma Ghani! Your request has been transmitted to our Chief Concierge. We will attend to you within 2 hours.
+      </div>
+</form>
+</section>
+<!-- Quick Action Notification Toast (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 transform opacity-0 pointer-events-none bg-inverse-surface text-inverse-on-surface px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">check_circle</span>
+<span class="font-label-md text-label-md" id="toast-message">Added to itinerary</span>
+</div>
+</div>
+<script>
+  function filterCategory(category) {
+    const chips = document.querySelectorAll('.filter-chip');
+    chips.forEach(chip => {
+      if (chip.getAttribute('data-cat') === category) {
+        chip.classList.add('bg-primary', 'text-on-primary');
+        chip.classList.remove('bg-surface-container', 'text-on-surface-variant');
+      } else {
+        chip.classList.remove('bg-primary', 'text-on-primary');
+        chip.classList.add('bg-surface-container', 'text-on-surface-variant');
+      }
+    });
+
+    const items = document.querySelectorAll('[data-item-cat]');
+    items.forEach(item => {
+      const itemCat = item.getAttribute('data-item-cat');
+      if (category === 'all' || itemCat === category) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  }
+
+  function openBookingDrawer(serviceName) {
+    const select = document.getElementById('interest-type');
+    if (select) {
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].text.includes(serviceName) || select.options[i].value.includes(serviceName)) {
+          select.selectedIndex = i;
+          break;
+        }
+      }
+    }
+    const enquiry = document.getElementById('enquiry-form');
+    if (enquiry) {
+      enquiry.scrollIntoView({ behavior: 'smooth' });
+    }
+    showToast('Selected ' + serviceName + ' — Complete details below');
+  }
+
+  function downloadBrochure() {
+    showToast('Downloading Royal Wedding & Celebrations E-Brochure');
+  }
+
+  function handleEnquiry(event) {
+    event.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const feedback = document.getElementById('form-feedback');
+    btn.disabled = true;
+    btn.classList.add('opacity-75');
+    btn.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">progress_activity</span> Transmitting...';
+
+    setTimeout(() => {
+      btn.style.display = 'none';
+      feedback.classList.remove('hidden');
+      showToast('Enquiry successfully dispatched to Concierge');
+    }, 1200);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toast-message');
+    if (toast && toastMsg) {
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 3200);
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(28,25,23,0.06)]" data-active-classes="text-secondary font-semibold"><div class="h-20 px-space-sm flex items-center justify-around"><a class="flex flex-col items-center justify-center min-w-[56px] h-14 text-on-surface-variant hover:text-secondary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[24px]">hotel_class</span><span class="font-label-sm text-label-sm tracking-wider uppercase mt-1">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-14 text-on-surface-variant hover:text-secondary transition-colors" data-path="rooms" href="#"><span class="material-symbols-outlined text-[24px]">bed</span><span class="font-label-sm text-label-sm tracking-wider uppercase mt-1">Rooms</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-14 text-on-surface-variant hover:text-secondary transition-colors" data-path="dining" href="#"><span class="material-symbols-outlined text-[24px]">restaurant</span><span class="font-label-sm text-label-sm tracking-wider uppercase mt-1">Dining</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-14 transition-colors text-secondary font-semibold" data-path="experiences" href="#"><span class="material-symbols-outlined text-[24px]">explore</span><span class="font-label-sm text-label-sm tracking-wider uppercase mt-1">Experiences</span></a></div></nav></body></html>

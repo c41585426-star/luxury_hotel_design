@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-tertiary-fixed": "#261a00", "on-secondary-fixed-variant": "#5d4201", "tertiary-container": "#261a00", "primary-fixed-dim": "#ccc5c2", "secondary-container": "#fed488", "on-tertiary": "#ffffff", "inverse-primary": "#ccc5c2", "primary": "#000000", "surface-dim": "#e1d9ce", "outline": "#7e7570", "inverse-on-surface": "#f8f0e5", "error": "#ba1a1a", "on-tertiary-fixed-variant": "#5c4300", "tertiary-fixed": "#ffdfa0", "primary-container": "#1e1b19", "error-container": "#ffdad6", "background": "#fff8f1", "surface-variant": "#e9e1d7", "on-primary-container": "#888380", "on-primary-fixed-variant": "#4a4643", "on-background": "#1e1b15", "on-surface": "#1e1b15", "tertiary": "#000000", "surface-container-lowest": "#ffffff", "primary-fixed": "#e9e1dd", "on-surface-variant": "#4d4540", "on-secondary-fixed": "#261900", "surface-container-highest": "#e9e1d7", "surface-container-high": "#efe7dc", "secondary-fixed": "#ffdea5", "surface-tint": "#625d5b", "on-primary-fixed": "#1e1b19", "surface-container": "#f5ede2", "on-primary": "#ffffff", "surface-container-low": "#fbf2e7", "on-error-container": "#93000a", "on-tertiary-container": "#9f7f3b", "tertiary-fixed-dim": "#e7c276", "inverse-surface": "#343029", "outline-variant": "#d0c4be", "on-secondary-container": "#785a1a", "secondary-fixed-dim": "#e9c176", "surface-bright": "#fff8f1", "surface": "#fff8f1", "on-error": "#ffffff", "secondary": "#775a19", "on-secondary": "#ffffff" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "gutter-desktop": "2.5rem", "margin-tablet": "2.5rem", "space-xl": "2.5rem", "margin": "1.25rem", "space-lg": "1.5rem", "gutter": "1.5rem", "margin-desktop": "5rem", "space-xs": "0.25rem", "space-2xl": "4rem", "space-md": "1rem", "space-sm": "0.5rem" }, "fontFamily": { "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Playfair Display"], "title-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "display-hero-mobile": ["Playfair Display"], "headline-lg-mobile": ["Playfair Display"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Playfair Display"], "headline-md": ["Playfair Display"], "display-hero": ["Playfair Display"] }, "fontSize": { "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }], "headline-lg": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "title-md": ["18px", { "lineHeight": "26px", "letterSpacing": "0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.1em", "fontWeight": "600" }], "display-hero-mobile": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.01em", "fontWeight": "400" }], "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600" }], "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }], "headline-md": ["28px", { "lineHeight": "36px", "fontWeight": "500" }], "display-hero": ["56px", { "lineHeight": "68px", "letterSpacing": "-0.02em", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_12px_rgba(40,30,20,0.06)] pt-safe"><div class="h-20 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><button aria-label="Open Navigation Menu" class="w-11 h-11 flex items-center justify-center rounded-lg text-on-surface hover:text-secondary transition-colors"><span class="material-symbols-outlined text-[24px]">menu</span></button><div class="flex items-center gap-space-xs"><img alt="The Haveli Grand Heritage Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/AEtjO1WTw1YyMyumQDqZzLR0oQtxTn0OrTmXce79AnzDyLmSdCj5ztVI1o-U14heZ1oAjKKVA77cTBItMikbRr12k_63zy-unxQl5_ul6oab1Tsp2tsF9amkuK15JH2i7kQ1oE93LwcblMsyjVd0DdPgWsnfwIEji2c8E9jFApmTYb_bLFl3Zx6g-C6a5q_hb5xn2nTO3fyav6MBCEkd7HnhUcuFowoZE7319pdpxQnCW0h0qnR2FP4kjg6x0g"/><div class="flex flex-col"><span class="font-headline-sm text-headline-sm leading-none text-on-surface tracking-tight">The Haveli</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary">Udaipur • Palace Overview</span></div></div></div><div class="flex items-center gap-space-xs"><a class="h-11 px-space-md rounded-lg bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed transition-colors flex items-center justify-center font-label-md text-label-md tracking-wider uppercase font-semibold" data-path="reservation" href="#"><span class="material-symbols-outlined text-[18px] mr-1">calendar_month</span>Book</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-20 pb-24 bg-surface"><div class="flex flex-col w-full">
+<!-- 1. HERO SECTION -->
+<section class="relative w-full overflow-hidden bg-primary-container text-on-primary">
+<div class="relative w-full h-[520px] bg-cover bg-center flex flex-col justify-end p-margin pb-space-xl" data-alt="Cinematic dusk view of a majestic Rajasthani heritage palace hotel in Udaipur illuminated by warm brass lanterns on the serene waters of Lake Pichola with ornate marble jharokha balconies and distant Aravalli hills in deep twilight hues" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBCeQr0aW1qwBbaA-HNMjRxu6Nqm2Un9U_nhXGEZDiiHKMf5s9tmpeK6Whng9Ly8Y0divDDOmU6UOBjN_cFfZBbn8LQc1gifvMdkk3AZ1k-asqUvo9KOK8Bi_sf5uLlciDXeCcTKw70x9tKxr7Otw8flNr4lMu-quZsu_klojUBWqNvjVXfu095CUNfkS7zY-tgZkrCfvcTUuTWz-PiIAEsSnhMUJPd7GdYkbUXWT5TppVU3XuVbP0q')">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container via-primary-container/60 to-transparent"></div>
+<div class="relative z-10 flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center gap-space-xs">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[13px]">hotel_class</span>
+            5-Star Heritage Luxury
+          </span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-surface-container-highest/60 backdrop-blur-md text-on-surface font-label-sm text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[13px]">water</span>
+            Lake Pichola
+          </span>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile leading-tight text-on-primary tracking-tight">
+          Your Stay, Your Comfort, Your Experience
+        </h1>
+<p class="font-body-md text-body-md text-primary-fixed-dim leading-relaxed">
+          Experience exceptional Rajputana hospitality, comfortable regal chambers, and unforgettable lakeside memories in Udaipur.
+        </p>
+<div class="flex items-center gap-space-sm pt-space-xs">
+<a class="flex-1 h-12 rounded-lg bg-secondary-container text-on-secondary-container hover:bg-secondary-fixed transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold shadow-md" href="#booking-form">
+            Book Your Stay
+          </a>
+<a class="flex-1 h-12 rounded-lg bg-surface-container-lowest/20 backdrop-blur-md text-on-primary hover:bg-surface-container-lowest/30 transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold" href="#rooms-section">
+            Explore Rooms
+          </a>
+</div>
+<!-- Trust Badges Bar -->
+<div class="pt-space-sm flex items-center justify-between text-on-primary-container font-label-sm text-label-sm">
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary-fixed">verified</span>
+            Heritage Award '24
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary-fixed">star</span>
+            4.9 / 5 Guest Rating
+          </span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px] text-secondary-fixed">castle</span>
+            Circa 1744
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. COMPACT SEARCH & BOOKING BAR (FLOATING CARDS) -->
+<section class="relative z-20 px-margin -mt-space-md mb-space-lg">
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-xl flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+          Reserve Direct for Royal Perks
+        </span>
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim bg-primary-container px-2 py-0.5 rounded-full font-semibold">
+          Best Rate Guarantee
+        </span>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-center">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Check-in</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">15 Oct 2024</span>
+<span class="font-label-sm text-label-sm text-secondary">Tue • 2:00 PM</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col justify-center">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant tracking-wider">Check-out</span>
+<span class="font-title-md text-title-md text-on-surface font-semibold">18 Oct 2024</span>
+<span class="font-label-sm text-label-sm text-secondary">Fri • 11:00 AM</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Guests</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">2 Adults, 1 Child</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">group</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Rooms</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">1 Room</span>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]">meeting_room</span>
+</div>
+</div>
+<button class="w-full h-12 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold shadow-sm" type="button">
+<span class="material-symbols-outlined text-[18px] mr-1.5">travel_explore</span>
+        Search Availability & Suites
+      </button>
+</div>
+</section>
+<!-- 3. ROOMS & SUITES SECTION -->
+<section class="w-full px-margin py-space-md flex flex-col gap-space-md" id="rooms-section">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Accommodations</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Palatial Accommodations
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Sanctuaries of Rajputana elegance, hand-carved stone arches, and contemporary Mewari luxury.
+      </p>
+</div>
+<!-- Room 1: Deluxe Room -->
+<div class="w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col">
+<div class="relative w-full h-52 bg-cover bg-center" data-alt="Interior of a luxury royal heritage hotel bedroom in Udaipur with a plush king canopy bed, traditional embroidered cushions, sunlit courtyard garden balcony, and polished marble floors" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDGz6qwHMb2xNaFS6d8sRvzZUUYg-jFJVj-qwloPTwYQ3U2R0zURWqe6tQMwqTkHKfq80oTP-oa5NaDaJd-lTWYd7RbcdOFfuSAa2oXWwq-LR3rOikBUP7qE2ReI9rfTIwQTSxPrkjDQWYsv81W0zckfKv-7M8gKrkAMFhTXGvqRhA-BX6jIpknCwkNPDQ0oAZmp7X_aAbAGY3LzKLAYL6KwrapOWAb-BDv8l6iRoZnqK77XFMc24Ik')">
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+          Garden Courtyard
+        </span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Deluxe Room</h3>
+<div class="text-right">
+<span class="font-title-md text-title-md text-on-surface font-bold">₹8,499</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/night</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Peaceful garden retreat decorated with authentic Mewari frescoes, carved teakwood furnishings, and modern amenities.
+        </p>
+<div class="grid grid-cols-2 gap-2 text-on-surface font-label-sm text-label-sm pt-1">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">king_bed</span> King Bed • 420 sq ft
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">balcony</span> Private Balcony
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">bathtub</span> Marble En-suite
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">wifi</span> Free High-speed Wi-Fi
+          </span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            View Room
+          </button>
+<button class="flex-1 h-11 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            Book Now
+          </button>
+</div>
+</div>
+</div>
+<!-- Room 2: Premium Room -->
+<div class="w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col">
+<div class="relative w-full h-52 bg-cover bg-center" data-alt="Opulent luxury hotel suite with traditional carved stone Jharokha window nook overlooking Lake Pichola Udaipur, deep brass soaking tub, warm afternoon sunbeams, and rich silk drapery" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBQsRnb4nGGsegdotJk2uY3hFHOBtX72MeGzS_hgMgax43zoklI6HpTg4zZSOjlgCJjyaIZ-CXF8mOlLBq6VAnvh1c9m_VKeR6IBD6rC0OZychILUl80cVRz23SwNgxI-zCgypHuNwD_uM1uSNNL4lYxOVn62jqnQ9zwykYt04QZCSLD9cV48IHGdJuezm6fPU3dL-JuZYaEVP0isOjYze-eTx4AkyJgEtL1ezJDK1gbldRM17Gs4py')">
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+          Lake View
+        </span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Premium Room</h3>
+<div class="text-right">
+<span class="font-title-md text-title-md text-on-surface font-bold">₹12,999</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/night</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Features a hand-chiseled Jharokha alcove with uninterrupted vistas across sparkling Lake Pichola and the City Palace.
+        </p>
+<div class="grid grid-cols-2 gap-2 text-on-surface font-label-sm text-label-sm pt-1">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">bed</span> Royal King • 580 sq ft
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">window</span> Jharokha Seating
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">hot_tub</span> Deep Soaking Tub
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">local_bar</span> Artisan Mini-Bar
+          </span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            View Room
+          </button>
+<button class="flex-1 h-11 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            Book Now
+          </button>
+</div>
+</div>
+</div>
+<!-- Room 3: Executive Room -->
+<div class="w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col">
+<div class="relative w-full h-52 bg-cover bg-center" data-alt="Regal four-poster antique brass bed in an executive heritage suite with a private sandstone terrace, small plunge pool edge, gold-leaf ceiling filigree, and warm mood lighting" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC10BbRbeEVXduR6SPvuJuTN4bXwTtJbTj9fgz-fZZ4105lo-gMLkiHXxgaSfpXeSzK47VJHErr7qcfAMfST78wXFfOoQRAEOWGZ7HaS6KQlmhTBFFqdRvKrsgYC-UPC_lTnG0jcpvy6U6cfwq6sAFsa5ZArSPBkvAtBGIE3rOgnUdYi6GADz6cWe3ROWAgFL94eS7Yti7uV8KeKR8Y2OFak8fxElqvgqQVkM2GLFVBVw_eU_zplHar')">
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-surface-container-highest/90 backdrop-blur-sm text-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+          Plunge Pool Access
+        </span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Executive Room</h3>
+<div class="text-right">
+<span class="font-title-md text-title-md text-on-surface font-bold">₹18,500</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/night</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Grand four-poster antique bed with private terrace lounge and curated daily evening royal chai & sitar service.
+        </p>
+<div class="grid grid-cols-2 gap-2 text-on-surface font-label-sm text-label-sm pt-1">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">bedroom_parent</span> 720 sq ft • 2 Guests
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">deck</span> Private Terrace
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">pool</span> Plunge Pool
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">coffee</span> Daily Royal Tea
+          </span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            View Room
+          </button>
+<button class="flex-1 h-11 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            Book Now
+          </button>
+</div>
+</div>
+</div>
+<!-- Room 4: Family Suite -->
+<div class="w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-md flex flex-col">
+<div class="relative w-full h-52 bg-cover bg-center" data-alt="Expansive palatial family suite with dual master bedrooms, antique Rajasthani archways, rich silk cushions, private dining pavilion, and panoramic lake view framed in ornate stone" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBbgEAVXa4RPA3Y0QNW5H2UTfVx6o0VeZLPMGCbLX_nRDOUxFxHu36KaH1NExTNGTRk7CZzQtyBC--NGatFadPn-bUUtEq1GNT0ff4VvXpTvA8P_wYanMJYkXeW8OKQ2nk3jys66TvDU4L6sKqwYXWY2CYFpe51LbWIpxfwr8hGAlxG8eKGHEhvGULGtx5QqjncCr_XtOK_yo23BPJwDQAVRzEE6yt1uZ9pSJPg3ZMd35yt8OjFH1jG')">
+<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+          Butler Included
+        </span>
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex items-baseline justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Family Suite</h3>
+<div class="text-right">
+<span class="font-title-md text-title-md text-on-surface font-bold">₹27,000</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">/night</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Two expansive master bedrooms connected by an imperial living pavilion, private pantry, and 24/7 dedicated butler service.
+        </p>
+<div class="grid grid-cols-2 gap-2 text-on-surface font-label-sm text-label-sm pt-1">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">family_restroom</span> 1,150 sq ft • 5 Guests
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">living</span> Living Pavilion
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">room_service</span> Dedicated Butler
+          </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">panorama</span> Lake Panorama
+          </span>
+</div>
+<div class="flex items-center gap-space-xs pt-space-xs">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            View Room
+          </button>
+<button class="flex-1 h-11 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+            Book Now
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. HOTEL FACILITIES (MODERN ICON GRID) -->
+<section class="w-full px-margin py-space-lg bg-surface-container-low flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Signature Amenities</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Curated Experiences & Amenities
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Every detail crafted to cradle you in antique grandeur with contemporary effortlessness.
+      </p>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">wifi</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Free Wi-Fi</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Ultra-fast optical fiber coverage property-wide.</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">restaurant</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Sheesh Mahal</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Royal Mewari fine dining and mirrored terrace.</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">room_service</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Room Service</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">24/7 silver-service gourmet in-room dining.</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">ev_station</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Valet Parking</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Complimentary EV charging & private parking.</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">concierge</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">24/7 Front Desk</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Bespoke concierge for boat charters & tours.</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">pool</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Stepwell Pool</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Temperature-controlled pool with lake horizon.</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">diversity_3</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Darbar Hall</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Imperial banquet & conference hall up to 450.</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-1.5">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">spa</span>
+</div>
+<span class="font-title-md text-title-md text-on-surface font-semibold">Ayurvedic Spa</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant leading-snug">Holistic treatments with royal herbal oils.</span>
+</div>
+</div>
+<!-- Vintage Fleet Callout banner -->
+<div class="p-space-md rounded-xl bg-surface-container-highest text-on-surface flex items-center gap-space-sm">
+<div class="w-12 h-12 rounded-full bg-secondary text-on-secondary flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-[24px]">directions_car</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold">Vintage Airport Transfers</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Chauffeured vintage cars and private ferry transfers across Lake Pichola.</span>
+</div>
+</div>
+</section>
+<!-- 5. ABOUT THE HOTEL -->
+<section class="w-full px-margin py-space-xl flex flex-col gap-space-md">
+<div class="relative w-full h-64 rounded-xl overflow-hidden shadow-lg bg-cover bg-center" data-alt="Lush central courtyard of The Haveli Grand Heritage hotel with antique fountain, marble water features, evening sitar performer under frangipani trees, and ornate arched corridors in Udaipur" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBrryUtMXr1ETSPdwu39JO3Lv07YRdg9As5Rc8iwsr3tK0KPZ1UP-FfKYC9b35sUpNMgXNZEhrjaCoj3RY4bAodrRx3HW7zwfe2-_EWMAdjIgRALbgjS-yPenPOyxQ_alIFrb1BcnMiungcniRX2xfmVBepKCVf6Kiqg6CWsSuZCNreWuhGLKbtImu1VW37nSvv62BuKUZmZ4gladjCIJqJqr-8YtNLuE6HwFTuOh7SpktkAkNtDTeH')">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/80 via-transparent to-transparent flex items-end p-space-md">
+<span class="text-on-primary font-headline-sm text-headline-sm">Courtyard of Melodies</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Our Royal Story</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Welcome to The Haveli Grand Heritage
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Originally commissioned in the 18th century as the lakeside residence for noble Rajput chieftains, The Haveli Grand Heritage has been painstakingly restored into an exclusive boutique palace.
+      </p>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        We marry unrivaled warmth with organic farm-to-table Mewari gastronomy, restorative botanical wellness, and soulful sunset sitar recitals beneath Rajasthan's starlit skies.
+      </p>
+</div>
+<!-- Pill Stats -->
+<div class="grid grid-cols-3 gap-space-xs text-center">
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col">
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">280+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Years Heritage</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col">
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">4.9/5</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Guest Rating</span>
+</div>
+<div class="p-space-sm rounded-xl bg-surface-container flex flex-col">
+<span class="font-headline-sm text-headline-sm text-secondary font-bold">100%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Lakefront Calm</span>
+</div>
+</div>
+<button class="w-full h-12 rounded-lg bg-surface-container-highest text-on-surface hover:bg-surface-variant transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px] mr-1">history_edu</span>
+      Discover Our Story
+    </button>
+</section>
+<!-- 6. DINING SECTION -->
+<section class="w-full px-margin py-space-lg bg-surface-container-high flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Royal Mewari Flavors</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Gastronomy Fit for Royalty
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Centuries-old recipes revived by master khansamas alongside world-class contemporary dining.
+      </p>
+</div>
+<!-- Dining Card 1 -->
+<div class="w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-md">
+<div class="w-full h-48 bg-cover bg-center" data-alt="Open-air romantic rooftop restaurant dining area with glowing brass lamps overlooking Udaipur Lake Pichola and the City Palace illuminated at night, white linen table setting with silver cutlery" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7PUvKDbFjSWcbfd-s5cmdqj4kVEjadhg-KJgSKAgIn4zTWZgr-o_cpRbj5InabX8bbRFMcgn3WcKhSQNe_L8-0mICvrS5sTxoK8XsJhUFRecGl9498Hsa0qluxXp58J7n2n0BmGjIRs1PeKDNCBuswzkjwzmGZGXP2DZxqY6cqA3zsuDx_54YADvlsZTCpUkVpN5NQIeYdqffGSbroBPxJGzETY7O5AaoQlPLBdYQ9Xqu5qwHhyo4')">
+</div>
+<div class="p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Jharokha Lounge</h3>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Lakeview Courtyard</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Perched on the lake’s edge, serving sunset high-tea, artisan coffees, and artisanal cocktails under canopied arches.
+        </p>
+</div>
+</div>
+<!-- Dining Card 2 -->
+<div class="w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-md">
+<div class="w-full h-48 bg-cover bg-center" data-alt="Exquisite royal Indian dining hall with mirrored Thikri glass mosaic walls, warm candelabras, traditional brass thali spread of dal baati churma and Mewari delicacies on dark polished teak tables" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0OEWjoS3_LXzW7FFyWo5ijV4MsZo9f0YBT9IEUpHvAnea2EWGrDU3DWkklLXFllgFxKyF8Q4veYrKl5sNUeR-pYe1uDzzjmAJOZuIBSt6WMf3XY-mBmhkSIZW2FAddqNFy3vQ02cXEtnfG9oHU2Z6K6depktYFUiKWZzq8S0vFNDWNKbYda0_AEPPyStSY8bBUsQ2ycHxGN46gUwuhVWj3dAr4yZgICT53gIgHELaf2oip8ezm6bD')">
+</div>
+<div class="p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Sheesh Mahal</h3>
+<span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm font-semibold">Mewari & Multi-Cuisine</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Glimmering mirror-inlaid dining room featuring slow-cooked royal Mewari roasts, fragrant saffron biryanis, and global fine dining.
+        </p>
+</div>
+</div>
+<!-- Dining Highlights Pill Scroll -->
+<div class="flex flex-wrap gap-1.5 pt-1">
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">Rajasthani Thali</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">Royal Breakfast Buffet</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">Sunset High-Tea</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">Candlelight Dinners</span>
+<span class="px-3 py-1.5 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm">24-Hr In-Room Feasts</span>
+</div>
+<button class="w-full h-12 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+<span class="material-symbols-outlined text-[18px] mr-1.5">menu_book</span>
+      Explore Dining & Menus
+    </button>
+</section>
+<!-- 7. SPECIAL OFFERS & PACKAGES -->
+<section class="w-full px-margin py-space-xl flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Curated Escapes</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Special Offers & Packages
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Tailored journeys with complimentary heritage boat cruises and pampering spa rituals.
+      </p>
+</div>
+<!-- Offer 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Save 20%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Min. 2 Nights</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Weekend Royal Escape</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Includes a complimentary private sunset heritage boat cruise, breakfast in bed, and late 4:00 PM checkout.
+      </p>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-title-md text-title-md text-secondary font-bold">From ₹14,999</span>
+<button class="px-space-md h-9 rounded-lg bg-primary text-on-primary text-label-sm font-label-sm uppercase tracking-wider font-semibold" type="button">
+          View Offer
+        </button>
+</div>
+</div>
+<!-- Offer 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Family Special</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Kids Under 10 Free</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Family Heritage Package</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Complimentary cooking masterclass with master chefs, evening puppet show, and spacious interconnected suites.
+      </p>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-title-md text-title-md text-secondary font-bold">From ₹21,500</span>
+<button class="px-space-md h-9 rounded-lg bg-primary text-on-primary text-label-sm font-label-sm uppercase tracking-wider font-semibold" type="button">
+          View Offer
+        </button>
+</div>
+</div>
+<!-- Offer 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Romantic Ritual</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">All Inclusive</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Couple & Honeymoon Sanctuary</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Private candlelit pavilion dinner with live flute, sparkling wine, and 60-minute signature couples spa ritual.
+      </p>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-title-md text-title-md text-secondary font-bold">From ₹32,000</span>
+<button class="px-space-md h-9 rounded-lg bg-primary text-on-primary text-label-sm font-label-sm uppercase tracking-wider font-semibold" type="button">
+          View Offer
+        </button>
+</div>
+</div>
+<!-- Offer 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-low shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Work & Wellness</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">7+ Nights</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Long Stay & Remote Retreat</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        35% savings for extended stays, ergonomic workstation, high-speed dedicated bandwidth, and daily laundry service.
+      </p>
+<div class="pt-space-xs flex items-center justify-between">
+<span class="font-title-md text-title-md text-secondary font-bold">From ₹6,500/nt</span>
+<button class="px-space-md h-9 rounded-lg bg-primary text-on-primary text-label-sm font-label-sm uppercase tracking-wider font-semibold" type="button">
+          View Offer
+        </button>
+</div>
+</div>
+</section>
+<!-- 8. MASONRY PHOTO GALLERY -->
+<section class="w-full px-margin py-space-lg bg-surface-container-low flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Visual Grandeur</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Palace Visual Gallery
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Immerse yourself in our restored courtyards, heritage suites, and twilight views.
+      </p>
+</div>
+<!-- Category Filter Tabs -->
+<div class="flex items-center gap-1.5 overflow-x-auto pb-1" style="-webkit-overflow-scrolling: touch;">
+<button class="px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold whitespace-nowrap" type="button">All</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm whitespace-nowrap" type="button">Palace Grounds</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm whitespace-nowrap" type="button">Royal Suites</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm whitespace-nowrap" type="button">Dining & Bar</button>
+<button class="px-3.5 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm whitespace-nowrap" type="button">Stepwell Pool</button>
+</div>
+<!-- Gallery Grid -->
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="relative h-44 rounded-lg overflow-hidden shadow-sm bg-cover bg-center" data-alt="Intricate golden sandstone carved Jharokha window at The Haveli Udaipur framed with blooming pink bougainvillea in the bright Rajasthani morning sun" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXurt-AtTotibpCe3zOYNyFhhhtC4wmGFOUTg-JxiYNod-tg-hMupTNabVdgPQ3VFRaJB_yPGwSZjHzXlsnlk78rFyxpmsP8zPrh5HVWclriJxv-cHVuTPFgRBpFEloKGdHcFNyLzo8dIJZXJ4pBBN4W2B65YaplZG679w39fK7rubaJcQCOEM5JVXR7PCQbXB9-JdFpZQKA-buG20VaTbEu57XBJa2_0Yxzp-Ynr0TRzZPp3sTVui')">
+<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-primary-container/80 text-on-primary font-label-sm text-label-sm">Stone Filigree</span>
+</div>
+<div class="relative h-44 rounded-lg overflow-hidden shadow-sm bg-cover bg-center" data-alt="Traditional Rajasthani stepwell swimming pool with clear turquoise water, carved stone steps, antique sun loungers, and terracotta planters in warm afternoon light" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCmiluybIAp-3atfpqg2Yh-enFlnN5ChRQcWpDK3QueZT1Y8rr2OCgMKKj3CQciQLs0zFLfUfCNK4QepBqV78JGYrCqcdsp3zcZOihBeRtCECk-1oGhPFrlDbTVP37xxtGhUQTvdoRTo1TvM89r0an4wYY73dSPlmhk2VxjT5zpuV3GCkkI8RZ-sT-eqxLy8wY59usd52r2kLOQiLSOMzEyYoI1w3x3jxSnTj7Gw3OKCuWQw_62Dpsa')">
+<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-primary-container/80 text-on-primary font-label-sm text-label-sm">Stepwell Pool</span>
+</div>
+<div class="relative h-56 col-span-2 rounded-lg overflow-hidden shadow-sm bg-cover bg-center" data-alt="Breathtaking panoramic sunset across Udaipur Lake Pichola showing The Haveli Grand Heritage hotel glowing with amber lights and vintage wooden royal boats tied to the private marble jetty" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCvQvl8jxgE2op4Gmm-8TZmkO1EGVWIKFBGh8r2PWbnxgAcAoUrLGaYeD7i3XONlfTjMcIJpYXU_jFO9kftqSn8iz6ZmRJtWWWKopciePPJk4cfMN61DUqUxo-AATgyGyLS-2R7xK15kJ-KUWioZBuS7n7fdVR6Gr9Z4_mmf5OlkcKBtsMwY9bASUYRqF7HN-C7MX69jPAqn7hTkdt45jh89cX0KT7SOEW9t1mgFMP0s7TylYW7nfB5')">
+<div class="absolute inset-0 bg-gradient-to-t from-primary-container/70 via-transparent to-transparent flex items-end p-space-sm">
+<span class="text-on-primary font-title-md text-title-md font-semibold">Private Lakeside Jetty at Dusk</span>
+</div>
+</div>
+<div class="relative h-44 rounded-lg overflow-hidden shadow-sm bg-cover bg-center" data-alt="Luxury wedding mandap decorated with marigold garlands and royal red drapery inside the palatial marble courtyard of The Haveli with burning ceremonial fire pit" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDirhXd5TgQA_SAz-__dD3qZaSNeo7eVQz3NjXPXC9e7JYotbxXCmxq-Ts0erRdHaOaQgnVpBVN2FVcRAjekMeZvLbvg6IybtIHuXxotzWB5GRqnb5fwvUWtikJ0Kw4-BdHnlQVSNc85K1qjic2d12H0MYAuwr_uk2dFwN3XRtct4-QYbNuu34h7-qTOGYb2shxagdmbyO2ohBgV0fiL2qAq-jZZNGAhArdwAEMb2NWdZyq3BB4d0iS')">
+<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-primary-container/80 text-on-primary font-label-sm text-label-sm">Weddings</span>
+</div>
+<div class="relative h-44 rounded-lg overflow-hidden shadow-sm bg-cover bg-center" data-alt="Intimate candlelit royal dining room table laid out with handcrafted copper tableware, clay handis, fragrant rose petals, and vintage chandeliers" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCEN9oI_g8KZK7ckawENWOAi_T76tU6V10ai58RLxRl7HyglcFLuHSLbo-J7coHSd5V5LQayKEkWbOr_GCeRMKIUyxOtx7onmPQU6As9eC1z2QePpmkjOW0_d4ltrXCG7fO-AhH4FF3dmDI2rlP_CFq4y5hX68GnJOcZn41RYlYdQRRgTyjHWCLGTFsys_cMR-c9Ze8vFyyOFMjiHPKBMicAnpGDK6xueBSuQ5nM4k4g0YXRix_w0D7')">
+<span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-primary-container/80 text-on-primary font-label-sm text-label-sm">Bespoke Dining</span>
+</div>
+</div>
+</section>
+<!-- 9. EVENTS, WEDDINGS & CONFERENCES -->
+<section class="w-full px-margin py-space-xl flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Royal Gatherings</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Celebrations of Grandeur
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        From destination royal weddings on Lake Pichola to executive conclaves in historical chambers.
+      </p>
+</div>
+<div class="w-full bg-surface-container-lowest rounded-xl overflow-hidden shadow-md">
+<div class="w-full h-52 bg-cover bg-center" data-alt="Fairytale royal Indian wedding procession in the grand illuminated courtyard of The Haveli Udaipur with elephants in royal caparisons, shehnai musicians, and fairy lights draping ancient trees" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVmgg_7OK1WpIMRY5c97-tGuAVbu56PZq4DRVPTpx8mLom2mya8tFADFFbLebApQhTzwiUblnXCKkyaUSBR2k4fGSXh_oSjLsvMxEF71xGWVb3QBOBF3e60k00ntgplbdUQpRmzDck3Wv0fRJKU-ewb0cLsCTZyzsZ0NNmwmfe7iadyp0u5evn_WgfaCZGYXEhTGamzrtl04vYjnvXLc_172sNlIUC_W1QL6H-Kh2Ao8PhCIVID65Y')">
+</div>
+<div class="p-space-md flex flex-col gap-space-sm">
+<div class="flex flex-col">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">The Darbar Banquet & Lawns</h3>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Capacity: Up to 450 Guests</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Handcrafted floral decor, authentic royal baraat coordination with folk musicians, and customized imperial catering by master chefs.
+        </p>
+<div class="grid grid-cols-2 gap-2 text-on-surface font-label-sm text-label-sm pt-1">
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">celebration</span> Royal Baraat Setup
+          </span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">deck</span> Lakeview Terrace (200)
+          </span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">mic</span> AV Conclave Tech
+          </span>
+<span class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">support_agent</span> Dedicated Planner
+          </span>
+</div>
+<button class="w-full h-11 mt-space-xs rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors font-label-md text-label-md uppercase tracking-wider font-semibold" type="button">
+          Plan Your Event
+        </button>
+</div>
+</div>
+</section>
+<!-- 10. REALISTIC GUEST REVIEWS -->
+<section class="w-full px-margin py-space-lg bg-surface-container-low flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Testimonials</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Words From Our Patrons
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        True accounts of Rajputana hospitality and unforgettable moments in Udaipur.
+      </p>
+</div>
+<!-- Review 1 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stayed Sept 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+        “The hospitality in Udaipur is world-famous, but The Haveli takes it to a celestial level. The sunset boat pickup was unforgettable, and breakfast overlooking the palace was surreal.”
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Ananya & Vikram Sharma</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Mumbai, India</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Verified Stay</span>
+</div>
+</div>
+<!-- Review 2 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stayed Aug 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+        “Felt like royalty from the minute we arrived. The heritage details, jali stone carvings, and the rooftop Sheesh Mahal dinner made our 10th anniversary magical.”
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold text-on-surface">David & Sarah Miller</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">London, United Kingdom</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Verified Stay</span>
+</div>
+</div>
+<!-- Review 3 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stayed Oct 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+        “Exceptional corporate retreat. Seamless high-speed Wi-Fi, magnificent conference rooms, and staff who anticipate your every need.”
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Rajesh Singhania</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Delhi, India</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Executive Patron</span>
+</div>
+</div>
+<!-- Review 4 -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex text-secondary-container">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Stayed Oct 2024</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic">
+        “The stepwell infinity pool and the morning flute recital in the courtyard gave such peace. Truly a spiritual and luxurious refuge.”
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold text-on-surface">Priya Deshmukh</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bangalore, India</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-semibold">Verified Stay</span>
+</div>
+</div>
+</section>
+<!-- 11. LOCATION & CONNECTIVITY -->
+<section class="w-full px-margin py-space-xl flex flex-col gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Location & Access</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        In the Heart of Udaipur
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Nestled on the banks of Lake Pichola, moments from legendary heritage sites.
+      </p>
+</div>
+<!-- Map placeholder div -->
+<div class="w-full h-52 bg-cover bg-center rounded-xl shadow-md" data-location="Lake Pichola, Udaipur, Rajasthan, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdWPcbvU_VMIewp2B0aeVw8gJIEtKX1x4JI4QWuQSY_rRSwn0_1WAIU33euB9BLsbTtFTYAg8YMyBqAjNlFxZpDT3VaISTt5DPWbm6KAnx-8FIV_fIUiTyMrMfIl7lzYP8Nd2uhAeButfwugEX0n78FKl4z6cZ-yXQ7lkGm3t8LOPcC0IoDRbAscRkP8O0DR3mJm7dvp_a6jz_BbwBCPMZ-BmTpa_KB8ExGnXkmXjkRah2tyP6fQHI')"></div>
+<!-- Address info -->
+<div class="p-space-sm rounded-xl bg-surface-container flex items-start gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[22px] flex-shrink-0 mt-0.5">location_on</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-semibold text-on-surface">The Haveli Grand Heritage Hotel</span>
+<span class="font-body-md text-body-md text-on-surface-variant">14 Lake Palace Road, Pichola, Udaipur, Rajasthan 313001, India</span>
+</div>
+</div>
+<!-- Proximity Matrix -->
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Airport (UDR)</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">24 km (35 mins)</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Railway Station</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">3.5 km (10 mins)</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">City Palace</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">800 m (Walking)</span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex flex-col">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Lake Ferry</span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Direct Private Jetty</span>
+</div>
+</div>
+<div class="flex items-center gap-space-xs">
+<a class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface hover:bg-surface-variant transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold" href="https://maps.google.com" target="_blank">
+<span class="material-symbols-outlined text-[18px] mr-1">navigation</span>
+        Get Directions
+      </a>
+<a class="flex-1 h-11 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold" href="tel:+912942428800">
+<span class="material-symbols-outlined text-[18px] mr-1">local_taxi</span>
+        Request Pickup
+      </a>
+</div>
+</section>
+<!-- 12. PROMINENT CONTACT & ENQUIRY FORM -->
+<section class="w-full px-margin py-space-xl bg-surface-container-high flex flex-col gap-space-md" id="booking-form">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-semibold">Direct Concierge</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-normal">
+        Plan Your Royal Stay
+      </h2>
+<p class="font-body-md text-body-md text-on-surface-variant">
+        Our Reservations Master will personally contact you with bespoke options within 2 hours.
+      </p>
+</div>
+<form class="flex flex-col gap-space-sm" onsubmit="event.preventDefault(); document.getElementById('form-success').classList.remove('hidden');">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold" for="fullName">Full Name *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface" id="fullName" placeholder="e.g. Maharaja Vikram Singh" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold" for="phone">Phone *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface" id="phone" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold" for="email">Email *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface" id="email" placeholder="name@domain.com" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold" for="checkIn">Check-in</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface" id="checkIn" type="date" value="2024-10-15"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold" for="checkOut">Check-out</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface" id="checkOut" type="date" value="2024-10-18"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold" for="roomPref">Room & Suite Selection</label>
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface" id="roomPref">
+<option>Deluxe Room • Garden View (₹8,499/night)</option>
+<option selected="">Premium Room • Lake View (₹12,999/night)</option>
+<option>Executive Room • Plunge Pool (₹18,500/night)</option>
+<option>Family Suite • Butler Service (₹27,000/night)</option>
+<option>Imperial Presidential Suite (Enquire)</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold" for="requests">Special Requests & Occasion</label>
+<textarea class="w-full p-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface" id="requests" placeholder="Anniversary setup, airport vintage pickup, dietary preferences..." rows="3"></textarea>
+</div>
+<div class="hidden p-space-sm rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md" id="form-success">
+        ✓ Thank you. Your royal enquiry has been sent to our Lake Pichola reservations team.
+      </div>
+<button class="w-full h-12 rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold shadow-md" type="submit">
+<span class="material-symbols-outlined text-[18px] mr-1.5">send</span>
+        Send Booking Enquiry
+      </button>
+</form>
+</section>
+<!-- 13. LUXURY HOTEL FOOTER -->
+<footer class="w-full px-margin py-space-xl bg-primary-container text-on-primary flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[26px]">castle</span>
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-primary">The Haveli Grand Heritage</span>
+</div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary-fixed">Udaipur, Rajasthan, India</span>
+<p class="font-body-md text-body-md text-primary-fixed-dim pt-1 leading-relaxed">
+        A 280-year-old Rajput architectural gem preserved on the serene waters of Lake Pichola. Dedicated to timeless Mewari hospitality, eco-conscious stewardship, and unforgettable stays.
+      </p>
+</div>
+<!-- Quick Links Grid -->
+<div class="grid grid-cols-2 gap-space-sm text-primary-fixed-dim font-body-md text-body-md">
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary font-semibold">Explore</span>
+<a class="hover:text-secondary-fixed transition-colors" href="#rooms-section">Palatial Suites</a>
+<a class="hover:text-secondary-fixed transition-colors" href="#dining">Fine Dining</a>
+<a class="hover:text-secondary-fixed transition-colors" href="#experiences">Lake Experiences</a>
+<a class="hover:text-secondary-fixed transition-colors" href="#spa">Ayurvedic Spa</a>
+</div>
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-primary font-semibold">Events & More</span>
+<a class="hover:text-secondary-fixed transition-colors" href="#weddings">Royal Weddings</a>
+<a class="hover:text-secondary-fixed transition-colors" href="#conferences">Conferences</a>
+<a class="hover:text-secondary-fixed transition-colors" href="#gallery">Photo Gallery</a>
+<a class="hover:text-secondary-fixed transition-colors" href="#sustainability">Lake Heritage Pledge</a>
+</div>
+</div>
+<!-- Direct Concierge Contacts -->
+<div class="p-space-sm rounded-xl bg-surface-container-highest/20 flex flex-col gap-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary-fixed font-semibold">Direct Concierge Desks</span>
+<div class="flex items-center gap-2 text-on-primary font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">call</span>
+<a class="hover:underline" href="tel:+912942428800">+91 294 242 8800</a>
+</div>
+<div class="flex items-center gap-2 text-on-primary font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">mail</span>
+<a class="hover:underline" href="mailto:reservations@thehaveliudaipur.com">reservations@thehaveliudaipur.com</a>
+</div>
+<div class="flex items-center gap-2 text-on-primary font-body-md text-body-md">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">chat</span>
+<span>WhatsApp Concierge: +91 94140 12345</span>
+</div>
+</div>
+<!-- Sustainability & Clean Lake Pledge -->
+<div class="flex items-center gap-space-xs text-on-primary-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">eco</span>
+<span>Proud guardian of Lake Pichola conservation • 100% Single-use plastic free</span>
+</div>
+<!-- Bottom Copyright -->
+<div class="pt-space-sm border-none flex flex-col gap-1 font-label-sm text-label-sm text-on-primary-container">
+<span>© 2024 The Haveli Grand Heritage Hotel & Resort Udaipur. All Rights Reserved.</span>
+<div class="flex items-center gap-4 text-primary-fixed-dim">
+<a class="hover:underline" href="#">Privacy Policy</a>
+<a class="hover:underline" href="#">Terms of Hospitality</a>
+<a class="hover:underline" href="#">Accessibility</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+  // Simple tab filtering interaction for masonry photo gallery
+  document.querySelectorAll('section button').forEach(button => {
+    button.addEventListener('click', function(e) {
+      if (this.textContent === 'Plan Your Event') {
+        const form = document.getElementById('booking-form');
+        if (form) form.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(28,25,23,0.06)]" data-active-classes="text-secondary"><div class="h-20 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs"><a aria-label="Call Concierge" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors" href="tel:+912942428800"><span class="material-symbols-outlined text-[20px]">call</span></a><a aria-label="WhatsApp Concierge" class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors" data-path="concierge-chat" href="#"><span class="material-symbols-outlined text-[20px]">chat</span></a></div><div class="flex flex-col justify-center"><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Starting From</span><span class="font-title-md text-title-md text-on-surface font-semibold leading-tight">₹7,500<span class="text-[11px] font-normal text-on-surface-variant">/night</span></span></div><a class="flex-1 max-w-[150px] h-11 px-space-md rounded-lg bg-primary text-on-primary hover:bg-surface-tint transition-colors flex items-center justify-center font-label-md text-label-md uppercase tracking-wider font-semibold" data-path="booking-flow" href="#"><span class="material-symbols-outlined text-[18px] mr-1">key</span>Check Rates</a></div></nav></body></html>
